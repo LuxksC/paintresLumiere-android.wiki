@@ -28,7 +28,7 @@
 - **Deny pushes to `main` in Claude Code's permission settings**, with deny rules in
   `.claude/settings.json` (for example, `Bash(git push origin main*)`).
 - **Add a git `pre-push` hook or a Claude Code `PreToolUse` hook** that rejects pushes to
-  `main`/`master`.
+  `main`/`master`. The `git-guardrails-claude-code` skill (below) sets up these hooks.
 - **Give the agent a token scoped to the target repo.** A fine-grained PAT can be limited to the
   Android repo plus read-only access to iOS and API, which turns R3 from a rule into a permission.
 
@@ -39,10 +39,24 @@ Then each rule has a second guard behind it.
 Writing the tickets first worked, but the specs were drafted by the same agent that implemented
 them, minutes before implementing them, and no human approved them first.
 
-- **Use proven skills for this workflow.** Matt Pocock publishes a set of Claude Code skills
-  (PRD writing, PRD → issues, test-driven implementation, and having the agent question the plan
-  before building it). They make the agent write a PRD, split it into vertical-slice issues and
-  implement each one test-first.
+- **Use proven skills for this workflow.** Matt Pocock's
+  [`mattpocock/skills`](https://github.com/mattpocock/skills) repo describes itself as *"skills for
+  real engineers, not vibe coding"*. You install it in Claude Code with
+  `claude plugin install mattpocock-skills@claude-plugins-official`. Its skills chain into the
+  spec-driven pipeline we improvised:
+
+  | Step | Skill | What it does | What we did instead |
+  |---|---|---|---|
+  | Sharpen the plan | `grill-me` / `grill-with-docs` | Interviews you about the plan or design until the open questions are answered. `grill-with-docs` also writes ADRs and a glossary along the way | The agent made the decisions alone (R5) and wrote them into PR descriptions |
+  | Write the spec | `to-spec` | Turns the discussion into a spec and publishes it to the issue tracker | No spec document; the Trello cards and the iOS code served as one |
+  | Split into tickets | `to-tickets` | Breaks the spec into *tracer-bullet* tickets, each declaring which tickets block it, with native blocking links on a real tracker | A Python script plus hand-written parity tickets; dependencies only as text |
+  | Build | `implement-spec`, `tdd` | Implements the tickets, test-first (red-green-refactor) | Tests written with or after the code, some in separate test tickets (#19, #54, #55) |
+  | Review | `code-review` | Reviews a branch on two axes in parallel subagents: **Standards** (does it follow the repo's coding standards?) and **Spec** (does it do what the issue asked?) | Self-review by the same session |
+  | Open the PR | `pr` | Writes the PR body | Hand-written PT-BR template |
+  | Guardrails | `git-guardrails-claude-code` | Installs Claude Code hooks that block dangerous git commands (push, `reset --hard`, `clean`, `branch -D`…) | Instructions only |
+  | Close the loop | `retro`, `handoff` | Runs a retrospective on the session; compacts it into a handoff document for the next agent | This wiki, written on request |
+
+  The `ask-matt` skill can also help choose which of these fits a situation.
 - **Insert a human checkpoint after the specs.** Approve the issues before the coding phase
   starts, even if only by skimming titles and acceptance criteria. A wrong spec costs one
   comment; wrong code costs a review and a rebase.
@@ -127,10 +141,12 @@ The agent worked in the same checkout as the developer's uncommitted changes, wh
 
 - [ ] Branch protection plus a `PreToolUse`/`pre-push` hook against `main` pushes; a scoped token
 - [ ] Dedicated clone or worktree for the agent
-- [ ] Specs phase with a PRD → issues skill, followed by a **human approval** before code
+- [ ] Specs phase with `grill-with-docs` → `to-spec` → `to-tickets`, followed by a **human approval** before code
+- [ ] `tdd` for implementation and `code-review` (standards + spec) on each PR
+- [ ] `git-guardrails-claude-code` hooks installed; `retro` + `handoff` at the end of the run
 - [ ] API contracts (mocks) reviewed with the backend before UI work
 - [ ] Android coding-guideline skill; `ktlint`/`detekt` and screenshot tests in CI
-- [ ] A reviewer subagent per PR, or per batch of PRs
+- [ ] A reviewer subagent per PR, or per batch of PRs (the `code-review` skill already uses subagents)
 - [ ] One stack per epic instead of a single 52-PR stack
 - [ ] A queue of follow-up tasks plus `/loop`, so the whole night is used
 - [ ] Token usage recorded at start and end
