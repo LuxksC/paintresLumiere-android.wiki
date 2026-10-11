@@ -31,10 +31,10 @@ time **reviewing** instead of **writing**.
 
 | # | Page | What it covers |
 |---|---|---|
-| 1 | [[Setup and Rules|AI_Dev_01_Setup_And_Rules]] | tmux + Remote Control on a VPS; the guardrails and what each one bought |
-| 2 | [[Specs and Planning|AI_Dev_02_Specs_And_Planning]] | Trello, the iOS app and the API as specs; tickets first; phases and priorities taken from what was already built |
-| 3 | [[Strategies|AI_Dev_03_Strategies]] | Mocks instead of waiting for the API, CI as the only compiler, stacked PRs, the in-repo agent guide |
-| 4 | [[Execution Log|AI_Dev_04_Execution_Log]] | Timeline, decisions the agent took on its own, incidents |
-| 5 | [[Results|AI_Dev_05_Results]] | PRs per area and per phase, lines, tests, CI numbers, open items |
-| 6 | [[Lessons Learned|AI_Dev_06_Lessons_Learned]] | What we could have done better, and the checklist for the next run |
-| 7 | [[Review Strategy|AI_Dev_07_Review_Strategy]] | How to review and merge the 52-PR stack |
+| 1 | [Setup and Rules](AI_Dev_01_Setup_And_Rules) | tmux + Remote Control on a VPS; the guardrails and what each one bought |
+| 2 | [Specs and Planning](AI_Dev_02_Specs_And_Planning) | Trello, the iOS app and the API as specs; tickets first; phases and priorities taken from what was already built |
+| 3 | [Strategies](AI_Dev_03_Strategies) | Mocks instead of waiting for the API, CI as the only compiler, stacked PRs, the in-repo agent guide |
+| 4 | [Execution Log](AI_Dev_04_Execution_Log) | Timeline, decisions the agent took on its own, incidents |
+| 5 | [Results](AI_Dev_05_Results) | PRs per area and per phase, lines, tests, CI numbers, open items |
+| 6 | [Lessons Learned](AI_Dev_06_Lessons_Learned) | What we could have done better, and the checklist for the next run |
+| 7 | [Review Strategy](AI_Dev_07_Review_Strategy) | How to review and merge the 52-PR stack |
