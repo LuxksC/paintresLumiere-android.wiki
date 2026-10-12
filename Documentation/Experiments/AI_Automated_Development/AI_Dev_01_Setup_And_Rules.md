@@ -22,7 +22,7 @@ flowchart LR
   losing the SSH connection would not stop it. The session ran on through the night.
 - **Remote Control:** the session had *remote-control* enabled, so the developer could follow it
   and send messages from another device. Several instructions were sent mid-run this way (see
-  [[Execution Log|AI_Dev_04_Execution_Log]]).
+  [Execution Log](AI_Dev_04_Execution_Log) ).
 - **Workspace:** `/home/lucas/PaintresLumiere` holds the three repositories side by side, so the
   agent could read the iOS code and the API while writing Android.
 - **Tools available to the agent:**
@@ -34,7 +34,7 @@ flowchart LR
   - Python for scripting
 - **A limit that shaped the run:** the VPS **cannot build Android**: it doesn't have the resources
   to run Gradle and the Android SDK. Every compile, test and lint check had to happen in GitHub
-  Actions (see [[Strategies|AI_Dev_03_Strategies]]).
+  Actions (see [Strategies](AI_Dev_03_Strategies).
 
 ## Rules given before the run
 
@@ -53,7 +53,7 @@ The developer gave the following rules in plain language before going to sleep.
 | # | Rule | Effect |
 |---|---|---|
 | R6 | *"Use github cli tool if needed."* | `gh` became the single interface to issues, PRs and CI |
-| R7 | Build against **mocked JSON** when the API doesn't exist yet. Group the mocks, and decode them through the **same logic** as real API responses, so the app can run on either | The `mock` build flavor ([[Strategies|AI_Dev_03_Strategies]]) |
+| R7 | Build against **mocked JSON** when the API doesn't exist yet. Group the mocks, and decode them through the **same logic** as real API responses, so the app can run on either | The `mock` build flavor [Strategies](AI_Dev_03_Strategies) |
 
 ## What each rule bought us
 
@@ -69,4 +69,4 @@ The developer gave the following rules in plain language before going to sleep.
 > ⚠️ **These rules were instructions, not enforcement.** `main` had no branch protection during the
 > run (it still has none at the time of writing), and the agent's push access was not restricted.
 > The agent kept to the rules, but nothing would have stopped a push to `main`. See
-> [[Lessons Learned|AI_Dev_06_Lessons_Learned]].
+> [Lessons Learned](AI_Dev_06_Lessons_Learned).
